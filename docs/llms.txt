@@ -11,7 +11,7 @@ OBP-API is written in Scala and runs as one JAR, in Docker or in Kubernetes. A p
 - [OBP-API security: authentication, Roles, views and consents](https://obp-api-product.tesobe.com/security.html): How OBP-API decides access on every call: views, Roles, Scopes, Platform Apps, consents, OAuth 2, OpenID Connect, mutual TLS and rate limits.
 - [Open banking standards in OBP-API: UK Open Banking, Berlin Group and OBP](https://obp-api-product.tesobe.com/standards.html): The API standards OBP-API serves: the Open Bank Project API, Berlin Group NextGenPSD2 and UK Open Banking, with OpenAPI documents for each.
 - [OBP-API architecture and connectors](https://obp-api-product.tesobe.com/architecture.html): How OBP-API fits together: applications, the API layers, connectors to core banking systems, the OBP ecosystem and the technology stack.
-- [OBP-API apps: Portal, API Explorer, API Manager, Opey and more](https://obp-api-product.tesobe.com/apps.html): The apps that come with OBP-API: the Portal, API Explorer, API Manager, Sandbox Populator, OBP Hola, Opey, OBP-MCP, OBP Bank Node and OBP Senti, and the products built on OBP-API.
+- [OBP-API apps: Portal, API Explorer, API Manager, Opey and more](https://obp-api-product.tesobe.com/apps.html): The apps that come with OBP-API: the Portal, API Explorer, API Manager, Sandbox Populator, OBP Hola, Opey, OBP-MCP, OBP Bank Node and Senti, and the products built on OBP-API.
 - [Deploy OBP-API on your own infrastructure](https://obp-api-product.tesobe.com/deploy.html): How to run OBP-API: get the code, choose a database and connector, build one JAR, and run it alone, in Docker or in Kubernetes.
 
 ## The apps
@@ -24,13 +24,13 @@ OBP-API is written in Scala and runs as one JAR, in Docker or in Kubernetes. A p
 - [Opey: the AI assistant for OBP-API](https://obp-api-product.tesobe.com/opey.html): Opey, the OBP AI assistant: answers questions about your APIs and acts on banking data, only with the consent each person gives it.
 - [OBP-MCP: an MCP server for AI agents and OBP-API](https://obp-api-product.tesobe.com/mcp.html): OBP-MCP: a Model Context Protocol server that lets AI agents find and call every OBP-API endpoint, with the user's own permissions.
 - [OBP Bank Node: join payment corridors with the Open Corridor standard](https://obp-api-product.tesobe.com/bank-node.html): OBP Bank Node runs inside a bank and connects its core banking system to cross-border payment corridors using the Open Corridor standard, with a private, verifiable record of every step.
-- [OBP Senti: watches OBP-API and suggests security and performance fixes](https://obp-api-product.tesobe.com/senti.html): OBP Senti watches OBP-API and its apps, reads the source they run, and suggests the few security and performance fixes that matter most.
+- [Senti configured for OBP: watches OBP-API and suggests security and performance fixes](https://obp-api-product.tesobe.com/senti.html): Senti, configured for OBP, watches OBP-API and its apps, reads the source they run, and suggests the few security and performance fixes that matter most.
 
 ## Built on OBP-API
 
 - [OBP Cohort](https://cohort.tesobe.com): runs startup and innovation programmes, from the call for applications to graduation.
 - [Conformator](https://conformator.tesobe.com): tests open banking participants against the agreed APIs and issues signed conformance reports.
-- [TESOBE Senti](https://senti.tesobe.com): the same watchful eye as OBP Senti, for any API, app or website.
+- [TESOBE Senti](https://senti.tesobe.com): the same Senti, set up for any API, app or website.
 
 ## Optional
 

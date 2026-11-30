@@ -55,8 +55,8 @@ PAGES = [
      'app': {'name': 'OBP-MCP', 'repo': 'https://github.com/OpenBankProject/OBP-MCP', 'category': 'DeveloperApplication'}},
     {'file': 'bank-node.html', 'title': 'OBP Bank Node: join payment corridors with the Open Corridor standard | Open Bank Project', 'group': 'The apps',
      'app': {'name': 'OBP Bank Node', 'repo': 'https://github.com/OpenBankProject/OBP-Bank-Node', 'category': 'FinanceApplication'}},
-    {'file': 'senti.html', 'title': 'OBP Senti: watches OBP-API and suggests security and performance fixes | Open Bank Project', 'group': 'The apps',
-     'app': {'name': 'OBP Senti', 'repo': 'https://github.com/OpenBankProject/OBP-Sentinel', 'category': 'DeveloperApplication'}},
+    {'file': 'senti.html', 'title': 'Senti configured for OBP: watches OBP-API and suggests security and performance fixes | Open Bank Project', 'group': 'The apps',
+     'app': {'name': 'Senti configured for OBP', 'repo': 'https://github.com/TESOBE/Senti', 'category': 'DeveloperApplication'}},
 ]
 
 # llms.txt: the summary under the site's name, more detail, and links beyond this site's own pages.
@@ -74,7 +74,7 @@ LLMS_MORE = {
     'Built on OBP-API': [
         ('OBP Cohort', 'https://cohort.tesobe.com', 'runs startup and innovation programmes, from the call for applications to graduation.'),
         ('Conformator', 'https://conformator.tesobe.com', 'tests open banking participants against the agreed APIs and issues signed conformance reports.'),
-        ('TESOBE Senti', 'https://senti.tesobe.com', 'the same watchful eye as OBP Senti, for any API, app or website.'),
+        ('TESOBE Senti', 'https://senti.tesobe.com', 'the same Senti, set up for any API, app or website.'),
     ],
     'Optional': [
         ('OBP-API on GitHub', 'https://github.com/OpenBankProject/OBP-API', 'the code, README and introductory documentation.'),

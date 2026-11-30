@@ -43,6 +43,8 @@ def main():
     resource_docs = get_json("/obp/v7.0.0/resource-docs/v7.0.0/obp?content=static")["resource_docs"]
     glossary = get_json("/obp/v4.0.0/api/glossary").get("glossary_items", [])
     banks = get_json("/obp/v5.1.0/banks").get("banks", [])
+    # The methods a connector implements to reach a bank's own systems, as the RabbitMQ connector documents them
+    connector_methods = get_json("/obp/v5.1.0/message-docs/rabbitmq_vOct2024").get("message_docs", [])
 
     tag_counts = collections.Counter(tag for doc in resource_docs for tag in doc.get("tags", []))
     roles = {role["role"] for doc in resource_docs for role in (doc.get("roles") or [])}
@@ -65,6 +67,7 @@ def main():
         "obp_versions": obp_versions,
         "standards": dict(standards),
         "sandbox_banks": len(banks),
+        "connector_methods": len(connector_methods),
         "areas": {area: sum(tag_counts.get(tag, 0) for tag in tags) for area, tags in AREAS.items()},
     }
     OUTPUT.write_text(json.dumps(figures, indent=2) + "\n")

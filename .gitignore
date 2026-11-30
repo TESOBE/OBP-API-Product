@@ -1,0 +1,8 @@
+# Backups of .env, which hold secrets
+.env.bak*
+
+# Zed editor settings, which open_dev_env writes for each project
+.zed/
+
+# Python bytecode
+__pycache__/

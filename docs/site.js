@@ -48,12 +48,6 @@
   }
 
   function valueOf(figures, name) {
-    if (name === "obp_versions") return (figures.obp_versions || []).length;
-    if (name === "standards") {
-      var standards = figures.standards || {};
-      // the Open Bank Project's own API counts as one of the standards
-      return Object.keys(standards).length + 1;
-    }
     return figures[name];
   }
 
