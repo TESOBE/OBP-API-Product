@@ -1,6 +1,6 @@
 {
   "source": "https://apisandbox.openbankproject.com",
-  "fetched_at": "2026-11-27T15:05:51Z",
+  "fetched_at": "2026-11-30T16:55:40Z",
   "latest_version": "v7.0.0",
   "latest_version_status": "BLEEDING_EDGE",
   "endpoints": 972,
@@ -34,6 +34,7 @@
     ]
   },
   "sandbox_banks": 229,
+  "connector_methods": 154,
   "areas": {
     "Accounts": 125,
     "Payments": 199,
@@ -45,6 +46,5 @@
     "Files, assets and retention": 38,
     "Operations": 70,
     "Branches and ATMs": 27
-  },
-  "connector_methods": 154
+  }
 }
