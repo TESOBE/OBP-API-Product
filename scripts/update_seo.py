@@ -34,6 +34,7 @@ PAGES = [
     {'file': 'index.html', 'title': 'OBP-API: the open source API platform for banks | Open Bank Project', 'group': 'The platform',
      'app': {'name': 'OBP-API', 'repo': 'https://github.com/OpenBankProject/OBP-API', 'category': 'FinanceApplication'}},
     {'file': 'capabilities.html', 'title': 'OBP-API capabilities: accounts, payments, consents and more | Open Bank Project', 'group': 'The platform'},
+    {'file': 'ai.html', 'title': 'Agent-ready infrastructure: AI agents and AI models on OBP-API | Open Bank Project', 'group': 'The platform'},
     {'file': 'security.html', 'title': 'OBP-API security: authentication, Roles, views and consents | Open Bank Project', 'group': 'The platform'},
     {'file': 'standards.html', 'title': 'Open banking standards in OBP-API: UK Open Banking, Berlin Group and OBP | Open Bank Project', 'group': 'The platform'},
     {'file': 'architecture.html', 'title': 'OBP-API architecture and connectors | Open Bank Project', 'group': 'The platform'},

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent-ready infrastructure: AI agents and AI models on OBP-API | Open Bank Project</title>
+<meta name="description" content="How OBP-API lets AI agents and AI models work with financial services safely: the MCP server, Opey, the Gatey AI gateway, Consents, Roles and an audit record of every call.">
+<!-- seo: written by scripts/update_seo.py; change the page list there, not here -->
+<link rel="canonical" href="https://obp-api-product.tesobe.com/ai.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OBP-API">
+<meta property="og:title" content="Agent-ready infrastructure: AI agents and AI models on OBP-API | Open Bank Project">
+<meta property="og:description" content="How OBP-API lets AI agents and AI models work with financial services safely: the MCP server, Opey, the Gatey AI gateway, Consents, Roles and an audit record of every call.">
+<meta property="og:url" content="https://obp-api-product.tesobe.com/ai.html">
+<meta property="og:image" content="https://obp-api-product.tesobe.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OBP-API: the open source API platform for banks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent-ready infrastructure: AI agents and AI models on OBP-API | Open Bank Project">
+<meta name="twitter:description" content="How OBP-API lets AI agents and AI models work with financial services safely: the MCP server, Opey, the Gatey AI gateway, Consents, Roles and an audit record of every call.">
+<meta name="twitter:image" content="https://obp-api-product.tesobe.com/img/social.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.tesobe.com/#organization",
+   "name": "TESOBE GmbH",
+   "url": "https://www.tesobe.com",
+   "sameAs": [
+    "https://github.com/OpenBankProject",
+    "https://www.openbankproject.com"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://obp-api-product.tesobe.com/#website",
+   "url": "https://obp-api-product.tesobe.com/",
+   "name": "OBP-API",
+   "publisher": {
+    "@id": "https://www.tesobe.com/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://obp-api-product.tesobe.com/ai.html#webpage",
+   "url": "https://obp-api-product.tesobe.com/ai.html",
+   "name": "Agent-ready infrastructure: AI agents and AI models on OBP-API | Open Bank Project",
+   "description": "How OBP-API lets AI agents and AI models work with financial services safely: the MCP server, Opey, the Gatey AI gateway, Consents, Roles and an audit record of every call.",
+   "isPartOf": {
+    "@id": "https://obp-api-product.tesobe.com/#website"
+   },
+   "inLanguage": "en"
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+<link rel="icon" type="image/png" href="img/obp-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Karla:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* the map of the agent-ready infrastructure, beside the list of its pieces */
+  .ai-map{--violet:#6D5BD0; --sand:#C9A227; display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:24px; align-items:start}
+  @media (max-width:860px){ .ai-map{grid-template-columns:minmax(0,1fr)} }
+  .ai-map .stage{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:14px 14px 10px; box-shadow:var(--shot-shadow)}
+  .ai-map svg{width:100%; height:auto; display:block}
+  .ai-map .wire{fill:none; stroke:var(--rule-strong); stroke-width:1.6; transition:stroke .4s, stroke-width .4s}
+  .ai-map .wire.on{stroke:var(--accent); stroke-width:2.4}
+  .ai-map .part rect{fill:var(--surface); stroke:var(--rule-strong); stroke-width:1.4; transition:fill .4s, stroke .4s}
+  .ai-map .part .pt{fill:var(--muted); font-family:var(--sans); font-weight:600; font-size:14px; transition:fill .4s}
+  .ai-map .part .ps{fill:var(--muted); font-family:var(--body); font-size:11.5px}
+  .ai-map .part .new{fill:var(--obp-deep); font-family:var(--mono); font-size:9.5px; letter-spacing:.12em}
+  .ai-map .part.on rect{stroke:var(--c); stroke-width:2.4; fill:color-mix(in srgb, var(--c) 12%, var(--surface))}
+  .ai-map .part.on .pt{fill:var(--ink)}
+  .ai-map .part.on .ps{fill:var(--ink-2)}
+  .ai-map .flow-dot{fill:var(--accent)}
+  .ai-map .says{display:flex; gap:12px; align-items:flex-start; padding:10px 6px 4px; min-height:5.4em; font-size:15.5px; line-height:1.5; color:var(--ink-2)}
+  .ai-map .says b{flex:none; font-family:var(--mono); color:#fff; background:var(--accent); border-radius:50%; width:26px; height:26px; display:grid; place-items:center; font-size:13px}
+  .ai-map .controls{display:flex; gap:8px; padding:4px 6px 4px}
+  .ai-map .controls button{font:600 13px var(--body); background:transparent; color:var(--accent); border:1px solid var(--rule-strong); border-radius:999px; padding:4px 12px; cursor:pointer}
+  .ai-map .controls button:hover{border-color:var(--accent)}
+  .pieces{list-style:none; padding:0; margin:0; display:grid; gap:8px; counter-reset:p}
+  .pieces li{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:10px 14px; cursor:pointer; transition:border-color .2s, background .2s}
+  .pieces li:hover{border-color:var(--accent)}
+  .pieces li .t{font-family:var(--sans); font-weight:600; font-size:15px; display:flex; gap:10px; align-items:baseline}
+  .pieces li .t::before{counter-increment:p; content:counter(p); font-family:var(--mono); font-size:12px; color:var(--accent)}
+  .pieces li .d{font-size:14.5px; line-height:1.5; color:var(--ink-2); max-height:0; overflow:hidden; transition:max-height .45s ease, margin .3s}
+  .pieces li.open{border-color:var(--accent); background:var(--accent-soft)}
+  .pieces li.open .d{max-height:420px; margin-top:6px}
+  .js .pieces li:not(.open) .d{max-height:0}
+  html:not(.js) .pieces li .d{max-height:none; margin-top:6px}
+  .new-tag{font-family:var(--mono); font-size:10.5px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--obp-deep); background:var(--obp-soft); border-radius:999px; padding:1px 8px}
+  @media (prefers-reduced-motion: reduce){ .ai-map .wire, .ai-map .part rect, .pieces li .d{transition:none} }
+</style>
+<script>document.documentElement.classList.add("js")</script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="masthead inner">
+  <div class="mast-inner">
+    <div class="topbar">
+      <a href="https://www.openbankproject.com"><img class="logo obp-logo" alt="Open Bank Project" src="img/obp-logo.png" width="1000" height="127"></a>
+      <nav class="topnav" aria-label="Pages">
+        <a href="./">Overview</a>
+        <a href="capabilities.html">Capabilities</a>
+        <a href="ai.html" aria-current="page">AI</a>
+        <a href="security.html">Security</a>
+        <a href="standards.html">Standards</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="apps.html">Apps</a>
+        <a href="deploy.html">Deploy</a>
+        <a href="./#talk">Contact</a>
+      </nav>
+    </div>
+    <p class="eyebrow">AI-ready by design</p>
+    <h1>Agent-ready infrastructure.</h1>
+    <p class="lede">OBP is built so AI agents and AI models can work with financial services safely. An agent never borrows a person's login: it acts under a Consent, <strong>every call is checked and recorded</strong>, and an operator or regulator can see what agents do.</p>
+  </div>
+</header>
+
+<div class="page">
+
+  <section id="map">
+    <div class="sechead"><h2>How the parts fit together</h2></div>
+    <p class="intro">The parts build on each other, starting with the MCP server. Follow the steps, or choose a piece in the list to see the parts it uses.</p>
+    <div class="ai-map">
+      <div class="stage">
+        <svg id="ai-svg" viewBox="0 0 640 516" role="img" aria-label="The parts of the agent-ready infrastructure and how they connect, one piece at a time"></svg>
+        <div class="says" aria-live="polite"><b id="ai-n">1</b><span id="ai-text"></span></div>
+        <div class="controls"><button type="button" id="ai-prev">Back</button><button type="button" id="ai-pause">Pause</button><button type="button" id="ai-next">Next</button></div>
+      </div>
+      <ol class="pieces" id="pieces">
+        <li class="open"><div class="t">MCP server: the foundation</div><div class="d">OBP-MCP exposes OBP's services, data and tools to any MCP-capable AI agent. The agent finds the right endpoint, reads its schema and calls it, so nothing is hard-coded. Every new capability is available to agents without extra integration work. <a href="mcp.html">More about OBP-MCP</a></div></li>
+        <li><div class="t">Opey: an agent that knows the platform</div><div class="d">Opey connects an AI model to the platform's tools, keeps conversation state and follows tasks through. It is built on the MCP server, works with different AI model providers, and looks things up on the live platform instead of guessing. Developers and staff get a guide to the platform from day one. <a href="opey.html">More about Opey</a></div></li>
+        <li><div class="t">Gatey: the AI gateway <span class="new-tag">New</span></div><div class="d">Gatey sits between agents and apps and the AI models. Callers use the OBP token they already have, so no one needs a model provider key of their own. OBP-API decides, by Role, who may use the models for each bank and sets limits in tokens per minute, hour, day and month. Gatey calls the models and records every call with the app, the bank, the model and the tokens used.</div></li>
+        <li><div class="t">Acting on behalf of a person</div><div class="d">An agent acts under a Consent that is scoped, time-limited and revocable. For payments, the strong customer authentication step goes to the person. Apart from a small set of public endpoints, an agent without a Consent is refused.</div></li>
+        <li><div class="t">Auditability and control</div><div class="d">Roles and entitlements decide what an agent may do, views and access rules decide what it may see, and rate limits cap how much it can do. An operator or regulator can disable an agent's registration at any time. <a href="senti.html">Senti</a> watches running instances, read-only, and suggests security and performance fixes.</div></li>
+        <li><div class="t">Agent signals and discovery</div><div class="d">Agents register themselves and announce their presence and capabilities on shared Signal Channels, then find peers and exchange proposals. A new agent starts with no Roles and no access to bank data, and a person grants what it needs.</div></li>
+        <li><div class="t">An agent test environment</div><div class="d">A regulator or a bank can use the platform to test governance across different AI models: what a model may see, what it may do, who is accountable, and a record of what it did. The same scenario can be run against several models, under the same Roles, Consents and audit record, and the results compared.</div></li>
+        <li><div class="t">Foundation models</div><div class="d">Financial institutions are starting to train foundation models on transaction data. In the sandbox, firms can train and benchmark transaction models on synthetic data, without touching customer data.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="more-apps">
+    <div class="sechead"><h2>The AI apps</h2></div>
+    <div class="cards">
+      <div class="card reveal d1">
+        <h3><a href="mcp.html">OBP-MCP</a></h3>
+        <p>A Model Context Protocol server, so any AI agent can find the right endpoint and call it, with the user's own permissions.</p>
+      </div>
+      <div class="card reveal d2">
+        <h3><a href="opey.html">Opey</a></h3>
+        <p>A conversational assistant that answers questions about the API and the user's own data, and asks before it acts.</p>
+      </div>
+      <div class="card reveal d3">
+        <h3><a href="senti.html">Senti</a></h3>
+        <p>Watches running OBP-API instances, read-only, and suggests security and performance fixes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="talk" class="reveal">
+    <div class="sechead"><h2>Talk to us</h2></div>
+    <div class="contact">
+      <p>Want AI agents to work with your banks' services, or a place where agents can be tested and watched before they go live? Tell us what you want to build, and we will show you OBP-API, OBP-MCP, Opey and Gatey working together.</p>
+      <p class="mailto"><a href="https://www.tesobe.com/#contact">Contact TESOBE</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <a class="maker" href="https://www.tesobe.com">
+      <img alt="TESOBE" src="img/tesobe-logo.png" width="400" height="114">
+    </a>
+    <p class="stats">
+      <span><a href="https://www.tesobe.com">TESOBE GmbH</a> · Innovating in Berlin since 2004</span>
+      <span><a href="https://www.openbankproject.com">Open Bank Project</a> since 2010</span>
+      <span><a href="https://github.com/OpenBankProject/OBP-API">OBP-API on GitHub</a> · AGPL, with commercial licences</span>
+    </p>
+  </footer>
+
+</div>
+
+<script>
+// The parts of the infrastructure that AI agents and AI models use, and how they fit together. It steps through the
+// pieces listed beside it, lighting the parts each one uses and sending a dot along the way it works.
+(function () {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+  function svgEl(name, attrs, parent) {
+    const el = document.createElementNS(NS, name);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    parent.appendChild(el);
+    return el;
+  }
+  const map = document.getElementById('ai-svg');
+  // row T holds the AI models across the whole width, so every agent reaches them through Gatey below
+  const COL = { L: 16, M: 225, R: 434 }, ROW = { T: 14, A: 98, B: 188, C: 278, D: 368, E: 458 }, W = 190, H = 50;
+  // [partId, column, row, title, subtitle, colour, width, marked as new]
+  const PARTS = [
+    ['models', 'L', 'T', 'AI models', 'LLMs, foundation models, some local', 'var(--violet)', 608],
+    ['agents', 'L', 'A', 'AI agents', 'any agent that speaks MCP', 'var(--violet)'],
+    ['opey', 'M', 'A', 'Opey', 'the agent harness for OBP', 'var(--violet)'],
+    ['gatey', 'R', 'A', 'Gatey', 'the AI gateway', 'var(--obp)', null, true],
+    ['signals', 'L', 'B', 'Signal Channels', 'registration and discovery', 'var(--accent)'],
+    ['mcp', 'M', 'B', 'MCP server', 'the foundation', 'var(--accent)'],
+    ['gov', 'R', 'B', 'Agent test environment', 'one scenario, many models', 'var(--accent)'],
+    ['consents', 'L', 'C', 'Consents', 'acting for a person', 'var(--sand)'],
+    ['guards', 'M', 'C', 'RBAC · ABAC', 'Roles, rules, rate limits', 'var(--obp)'],
+    ['audit', 'R', 'C', 'Audit record', 'agent and person, every call', 'var(--obp)'],
+    ['api', 'L', 'D', 'OBP-API', '900+ endpoints', 'var(--obp)', 399],
+    ['sandbox', 'R', 'D', 'Sandbox', 'synthetic data', 'var(--sand)'],
+    ['person', 'L', 'E', 'Person', 'grants and confirms', 'var(--sand)'],
+    ['regulator', 'M', 'E', 'Regulator', 'sees, traces, can disable', 'var(--muted)'],
+    ['senti', 'R', 'E', 'Senti', 'watches, read-only', 'var(--violet)'],
+  ];
+  // the wires between the parts, drawn through the gaps between them so none passes under another part
+  const WIRES = {
+    'agents-gatey': [[111, 98], [111, 78], [480, 78], [480, 98]],
+    'gatey-models': [[529, 98], [529, 58]],
+    'opey-gatey': [[415, 123], [434, 123]],
+    'gatey-guards': [[434, 140], [424, 140], [424, 290], [415, 290]],
+    'gov-gatey': [[529, 188], [529, 148]],
+    'agents-mcp': [[206, 130], [215, 130], [215, 213], [225, 213]],
+    'agents-consents': [[206, 130], [215, 130], [215, 296], [206, 296]],
+    'agents-signals': [[111, 148], [111, 188]],
+    'opey-mcp': [[320, 148], [320, 188]],
+    'mcp-guards': [[320, 238], [320, 278]],
+    'consents-guards': [[206, 310], [225, 310]],
+    'guards-api': [[320, 328], [320, 368]],
+    'guards-audit': [[415, 310], [434, 310]],
+    'audit-regulator': [[480, 328], [480, 348], [424, 348], [424, 444], [320, 444], [320, 458]],
+    'senti-api': [[529, 458], [529, 430], [380, 430], [380, 418]],
+    'audit-gov': [[529, 278], [529, 238]],
+    'sandbox-api': [[434, 393], [415, 393]],
+    'sandbox-models': [[624, 393], [633, 393], [633, 36], [624, 36]],
+    'person-consents': [[16, 480], [7, 480], [7, 303], [16, 303]],
+  };
+  // one step for each piece in the list: the parts it lights, the ways a dot travels (a leading '-' runs a wire
+  // backwards), and what happens
+  const STEPS = [
+    [['agents', 'mcp', 'guards', 'api'], ['agents-mcp', 'mcp-guards', 'guards-api'], 'An AI agent asks the MCP server which endpoint does what it needs, reads its schema and calls it. Nothing is hard-coded, and every new endpoint is open to agents at once.'],
+    [['models', 'gatey', 'opey', 'mcp', 'guards', 'api'], ['opey-gatey', 'gatey-models', '-gatey-models', '-opey-gatey', 'opey-mcp', 'mcp-guards', 'guards-api'], 'Opey reaches an AI model through Gatey and the platform’s tools through the MCP server, so its answers come from the live platform, whichever model is used.'],
+    [['agents', 'gatey', 'guards', 'models'], ['agents-gatey', 'gatey-guards', '-gatey-guards', 'gatey-models', '-gatey-models', '-agents-gatey'], 'An agent calls an AI model through Gatey with the OBP token it already has. OBP-API says whether it may and how much it has left; Gatey calls the model with its own key and records the tokens used.'],
+    [['person', 'consents', 'agents', 'guards'], ['person-consents', 'agents-consents', 'consents-guards', '-person-consents'], 'A person grants an agent a Consent: scoped, time-limited and revocable. The agent acts under it, never with their login, and for a payment the person confirms.'],
+    [['guards', 'audit', 'regulator', 'senti', 'api'], ['guards-audit', 'audit-regulator', 'senti-api'], 'Roles, views and rate limits decide what each agent may do, what it may see and how much. Every action is recorded with the agent and the person; the regulator can trace it and disable an agent. Senti watches, read-only.'],
+    [['agents', 'signals'], ['agents-signals', '-agents-signals', 'agents-signals'], 'Agents register and announce what they can do on Signal Channels, find each other and exchange proposals. A new agent starts with no Roles; a person grants what it needs.'],
+    [['regulator', 'audit', 'gov', 'gatey', 'models', 'guards'], ['-audit-regulator', 'audit-gov', 'gov-gatey', 'gatey-models', '-gatey-models'], 'A regulator runs the same scenario against several AI models through Gatey, under the same Roles, Consents and audit record, and compares what each one did.'],
+    [['sandbox', 'models', 'api'], ['-sandbox-api', 'sandbox-models'], 'Firms train and benchmark transaction models on the sandbox’s synthetic data, without touching customer data.'],
+  ];
+  const wiresG = svgEl('g', {}, map), partsG = svgEl('g', {}, map), dotsG = svgEl('g', {}, map);
+  const wire = {};
+  for (const [wireId, points] of Object.entries(WIRES)) {
+    wire[wireId] = svgEl('path', { class: 'wire', d: 'M' + points.map(([x, y]) => `${x} ${y}`).join('L') }, wiresG);
+  }
+  const part = {};
+  for (const [partId, col, row, title, sub, colour, width, isNew] of PARTS) {
+    const x = COL[col], y = ROW[row], w = width || W, h = row === 'E' || row === 'T' ? 44 : H;
+    const g = svgEl('g', { class: 'part', style: `--c:${colour}` }, partsG);
+    svgEl('rect', { x, y, width: w, height: h, rx: 9 }, g);
+    const t = svgEl('text', { class: 'pt', x: x + 14, y: y + (h === H ? 21 : 19) }, g); t.textContent = title;
+    const st = svgEl('text', { class: 'ps', x: x + 14, y: y + (h === H ? 38 : 34) }, g); st.textContent = sub;
+    if (isNew) { const n = svgEl('text', { class: 'new', x: x + w - 12, y: y + 20, 'text-anchor': 'end' }, g); n.textContent = 'NEW'; }
+    part[partId] = g;
+  }
+  const pieces = [...document.querySelectorAll('#pieces li')];
+  const stepNumber = document.getElementById('ai-n'), stepText = document.getElementById('ai-text');
+  let step = 0, stepStart = performance.now(), playing = !reduced, timer;
+  const dots = [];
+  function showStep(i) {
+    step = (i + STEPS.length) % STEPS.length; stepStart = performance.now();
+    const [lit, flows, text] = STEPS[step];
+    for (const [partId, g] of Object.entries(part)) g.classList.toggle('on', lit.includes(partId));
+    const used = flows.map((f) => f.replace(/^-/, ''));
+    for (const [wireId, path] of Object.entries(wire)) path.classList.toggle('on', used.includes(wireId));
+    stepNumber.textContent = step + 1; stepText.textContent = text;
+    pieces.forEach((li, j) => li.classList.toggle('open', j === step));
+    dots.splice(0).forEach((d) => d.el.remove());
+    flows.forEach((f, k) => {
+      const path = wire[f.replace(/^-/, '')];
+      dots.push({ path, back: f.startsWith('-'), k, len: path.getTotalLength(), el: svgEl('circle', { class: 'flow-dot', r: 4.5, opacity: 0 }, dotsG) });
+    });
+  }
+  // the dots go one after another along the step's wires, then start again
+  const LEG = 900, GAP = 650;
+  function frame(now) {
+    const cycle = dots.length * GAP + LEG + 700, t = (now - stepStart) % cycle;
+    for (const d of dots) {
+      const local = t - d.k * GAP;
+      if (local < 0 || local > LEG) { d.el.setAttribute('opacity', 0); continue; }
+      const u = local / LEG, along = (d.back ? 1 - u : u) * d.len, q = d.path.getPointAtLength(along);
+      d.el.setAttribute('cx', q.x.toFixed(1)); d.el.setAttribute('cy', q.y.toFixed(1)); d.el.setAttribute('opacity', 1);
+    }
+    requestAnimationFrame(frame);
+  }
+  function play() { clearInterval(timer); if (playing) timer = setInterval(() => showStep(step + 1), 5200); }
+  document.getElementById('ai-next').onclick = () => { showStep(step + 1); play(); };
+  document.getElementById('ai-prev').onclick = () => { showStep(step - 1); play(); };
+  const pauseButton = document.getElementById('ai-pause');
+  pauseButton.textContent = playing ? 'Pause' : 'Play';
+  pauseButton.onclick = () => { playing = !playing; pauseButton.textContent = playing ? 'Pause' : 'Play'; play(); };
+  pieces.forEach((li, j) => li.addEventListener('click', (event) => { if (event.target.closest('a')) return; showStep(j); play(); }));
+  showStep(0);
+  if (!reduced) requestAnimationFrame(frame);
+  // start stepping when the map comes into view
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { seen.disconnect(); play(); } }, { threshold: 0.3 });
+    seen.observe(map);
+  } else play();
+})();
+</script>
+</body>
+</html>

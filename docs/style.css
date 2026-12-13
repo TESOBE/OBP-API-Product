@@ -143,7 +143,7 @@ footer{margin-top:64px; border-top:1px solid var(--rule-strong); padding-top:22p
 
 /* ======== OBP-API product site additions ======== */
 
-.topnav{flex-wrap:wrap; justify-content:flex-end; gap:6px 18px}
+.topnav{flex-wrap:wrap; justify-content:flex-end; gap:6px 15px}
 @media (max-width:760px){
   .topbar{flex-direction:column; align-items:flex-start}
   .topnav{justify-content:flex-start}
@@ -269,7 +269,7 @@ footer{margin-top:64px; border-top:1px solid var(--rule-strong); padding-top:22p
 }
 
 /* Open Bank Project logo in the masthead; TESOBE in the footer */
-.obp-logo{width:230px}
+.obp-logo{width:215px}
 .maker{display:flex; align-items:center; gap:14px; margin:0 0 18px; color:var(--muted); text-decoration:none; font-family:var(--sans); font-size:13px}
 .maker img{display:block; width:120px; height:auto; filter:invert(1) brightness(.35)}
 .maker:hover{color:var(--ink)}
