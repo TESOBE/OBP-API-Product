@@ -305,7 +305,8 @@
   const pauseButton = document.getElementById('ai-pause');
   pauseButton.textContent = playing ? 'Pause' : 'Play';
   pauseButton.onclick = () => { playing = !playing; pauseButton.textContent = playing ? 'Pause' : 'Play'; play(); };
-  pieces.forEach((li, j) => li.addEventListener('click', (event) => { if (event.target.closest('a')) return; showStep(j); play(); }));
+  // choosing a piece stops the steps there, so the reader can read it; Play starts them again
+  pieces.forEach((li, j) => li.addEventListener('click', (event) => { if (event.target.closest('a')) return; showStep(j); playing = false; pauseButton.textContent = 'Play'; play(); }));
   showStep(0);
   if (!reduced) requestAnimationFrame(frame);
   // start stepping when the map comes into view
