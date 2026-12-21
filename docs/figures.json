@@ -1,12 +1,12 @@
 {
   "source": "https://apisandbox.openbankproject.com",
-  "fetched_at": "2026-12-07T16:59:58Z",
+  "fetched_at": "2026-12-21T12:58:51Z",
   "latest_version": "v7.0.0",
   "latest_version_status": "BLEEDING_EDGE",
-  "endpoints": 972,
-  "roles": 471,
-  "tags": 116,
-  "glossary_items": 491,
+  "endpoints": 1011,
+  "roles": 483,
+  "tags": 117,
+  "glossary_items": 504,
   "obp_versions": [
     "v1.2.1",
     "v1.3.0",
@@ -34,17 +34,17 @@
     ]
   },
   "sandbox_banks": 244,
-  "connector_methods": 154,
+  "connector_methods": 155,
   "areas": {
-    "Accounts": 125,
-    "Payments": 199,
+    "Accounts": 121,
+    "Payments": 196,
     "Customers and KYC": 135,
-    "Consents and mandates": 48,
-    "Cards and products": 71,
-    "Dynamic APIs": 134,
-    "Access control": 187,
+    "Consents and mandates": 52,
+    "Cards and products": 72,
+    "Dynamic APIs": 142,
+    "Access control": 213,
     "Files, assets and retention": 38,
-    "Operations": 70,
+    "Operations": 71,
     "Branches and ATMs": 27
   }
 }
