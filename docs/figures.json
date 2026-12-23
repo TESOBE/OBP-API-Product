@@ -1,6 +1,6 @@
 {
   "source": "https://apisandbox.openbankproject.com",
-  "fetched_at": "2026-12-21T12:58:51Z",
+  "fetched_at": "2026-12-23T12:19:17Z",
   "latest_version": "v7.0.0",
   "latest_version_status": "BLEEDING_EDGE",
   "endpoints": 1011,
@@ -33,7 +33,7 @@
       "v3.1"
     ]
   },
-  "sandbox_banks": 244,
+  "sandbox_banks": 245,
   "connector_methods": 155,
   "areas": {
     "Accounts": 121,
