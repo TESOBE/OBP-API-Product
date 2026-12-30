@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Regulated Entities service: which payment providers may call | Open Bank Project</title>
+<meta name="description" content="The Regulated Entities service keeps the list of payment companies a regulator has licensed. Banks check every request against it, so only licensed companies get customers' data or make payments, and only for what they are licensed to do.">
+<!-- seo: written by scripts/update_seo.py; change the page list there, not here -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://obp-api-product.tesobe.com/regulated-entities.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OBP-API">
+<meta property="og:title" content="The Regulated Entities service: which payment providers may call | Open Bank Project">
+<meta property="og:description" content="The Regulated Entities service keeps the list of payment companies a regulator has licensed. Banks check every request against it, so only licensed companies get customers&#x27; data or make payments, and only for what they are licensed to do.">
+<meta property="og:url" content="https://obp-api-product.tesobe.com/regulated-entities.html">
+<meta property="og:image" content="https://obp-api-product.tesobe.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OBP-API: the open source API platform for banks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Regulated Entities service: which payment providers may call | Open Bank Project">
+<meta name="twitter:description" content="The Regulated Entities service keeps the list of payment companies a regulator has licensed. Banks check every request against it, so only licensed companies get customers&#x27; data or make payments, and only for what they are licensed to do.">
+<meta name="twitter:image" content="https://obp-api-product.tesobe.com/img/social.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.tesobe.com/#organization",
+   "name": "TESOBE GmbH",
+   "url": "https://www.tesobe.com",
+   "sameAs": [
+    "https://github.com/OpenBankProject",
+    "https://www.openbankproject.com"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://obp-api-product.tesobe.com/#website",
+   "url": "https://obp-api-product.tesobe.com/",
+   "name": "OBP-API",
+   "publisher": {
+    "@id": "https://www.tesobe.com/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://obp-api-product.tesobe.com/regulated-entities.html#webpage",
+   "url": "https://obp-api-product.tesobe.com/regulated-entities.html",
+   "name": "The Regulated Entities service: which payment providers may call | Open Bank Project",
+   "description": "The Regulated Entities service keeps the list of payment companies a regulator has licensed. Banks check every request against it, so only licensed companies get customers' data or make payments, and only for what they are licensed to do.",
+   "isPartOf": {
+    "@id": "https://obp-api-product.tesobe.com/#website"
+   },
+   "inLanguage": "en"
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+<link rel="icon" type="image/png" href="img/obp-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Karla:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="masthead inner">
+  <div class="mast-inner">
+    <div class="topbar">
+      <a href="https://www.openbankproject.com"><img class="logo obp-logo" alt="Open Bank Project" src="img/obp-logo.png" width="1000" height="127"></a>
+      <nav class="topnav" aria-label="Pages">
+        <a href="./">Overview</a>
+        <a href="capabilities.html">Capabilities</a>
+        <a href="ai.html">AI</a>
+        <a href="security.html">Security</a>
+        <a href="standards.html">Standards</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="apps.html">Apps</a>
+        <a href="deploy.html">Deploy</a>
+        <a href="./#talk">Contact</a>
+      </nav>
+    </div>
+    <p class="eyebrow">The Regulated Entities service</p>
+    <h1>Only licensed companies get in.</h1>
+    <p class="lede">A bank should share its customers' data, or make payments for them, only with companies that a regulator has licensed. <strong>The Regulated Entities service keeps the list of those companies, and banks check every request against it.</strong></p>
+  </div>
+</header>
+
+<div class="page">
+
+  <section id="why">
+    <div class="sechead"><h2>What it does for a regulator</h2></div>
+    <div class="cards two">
+      <div class="card reveal d1">
+        <h3>One list for the whole market</h3>
+        <p>The regulator keeps one list of the payment companies it has licensed. Every bank checks against the same list, so every bank treats a company the same way.</p>
+      </div>
+      <div class="card reveal d2">
+        <h3>A withdrawn licence works at once</h3>
+        <p>When the regulator takes a company off the list, banks refuse its next request. No bank has to remember to update its own copy.</p>
+      </div>
+      <div class="card reveal d3">
+        <h3>Each company does only what it is licensed for</h3>
+        <p>A company licensed to read account information cannot start payments. A company licensed for payments cannot read accounts unless it holds that licence too.</p>
+      </div>
+      <div class="card reveal d1">
+        <h3>No company can pretend to be another</h3>
+        <p>Every request carries the company's digital certificate, issued by an authority the bank trusts. A forged, expired or cancelled certificate is refused.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="how">
+    <div class="sechead"><h2>How it works</h2></div>
+    <ol class="steps">
+      <li class="reveal"><b>The regulator licenses a company</b><span>The company is added to the list, with the services it may offer: reading account information, making payments, or confirming that funds are available.</span></li>
+      <li class="reveal"><b>The company gets a digital certificate</b><span>A trusted certificate authority issues it. It works like a passport: it proves which company is asking.</span></li>
+      <li class="reveal"><b>The company asks a bank for something</b><span>For example, to show a customer's balance in an app, or to make a payment the customer asked for. The customer must have agreed first.</span></li>
+      <li class="reveal"><b>The bank checks the company</b><span>It checks the certificate, finds the company on the list, and checks that its licence covers what it is asking for.</span></li>
+      <li class="reveal"><b>The bank answers, or refuses</b><span>Only a licensed company, asking for something it is licensed to do, gets an answer. Every refusal says why.</span></li>
+    </ol>
+  </section>
+
+
+  <section id="where">
+    <div class="sechead"><h2>Who keeps the list</h2></div>
+    <div class="cards">
+      <div class="card reveal d1">
+        <h3>The regulator, in its own system</h3>
+        <p>Banks read the regulator's own register directly, so it is always current. Nothing is copied.</p>
+      </div>
+      <div class="card reveal d2">
+        <h3>The central bank, for the whole market</h3>
+        <p>The central bank runs the Regulated Entities service, filled from the regulator's register, and every bank asks it.</p>
+      </div>
+      <div class="card reveal d3">
+        <h3>Each bank, for testing</h3>
+        <p>In a sandbox, a bank can keep its own short list, so companies can be tested before the real register is connected.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="technical">
+    <div class="sechead"><h2>Technical details</h2></div>
+    <p class="reveal">For the teams who set up the service and the banks' connections to it. The Regulated Entities service runs on an OBP-API instance, and each bank's OBP-API asks it about every signed request.</p>
+  </section>
+
+
+  <section id="record">
+    <div class="sechead"><h2>What each record holds</h2></div>
+    <div class="cards two">
+      <div class="card reveal d1">
+        <h3>The company</h3>
+        <p>Its official name, its code in the national register, its type, its country, address and website. The record is modelled on the European Banking Authority's register of payment and electronic money institutions under PSD2.</p>
+      </div>
+      <div class="card reveal d2">
+        <h3>Its licences</h3>
+        <p>Its services list the codes it is licensed for: <code>PSP_AI</code> for account information, <code>PSP_PI</code> for payment initiation, <code>PSP_IC</code> for confirmation of funds, and <code>PSP_AS</code> for account servicing, which is the bank's own role.</p>
+      </div>
+      <div class="card reveal d3">
+        <h3>Its certificate</h3>
+        <p>Two attributes, <code>CERTIFICATE_SERIAL_NUMBER</code> and <code>CERTIFICATE_CA_NAME</code>, hold the serial number of its certificate and the name of the authority that issued it. Other attributes can hold anything else the regulator records.</p>
+      </div>
+      <div class="card reveal d1">
+        <h3>Who may read and change it</h3>
+        <p>Anyone may list the records or read one, with no login. Adding, changing or removing a record or its attributes needs a Role.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="checked">
+    <div class="sechead"><h2>How a request is checked</h2></div>
+    <ol class="steps">
+      <li class="reveal"><b>The company sends its certificate</b><span>A Berlin Group request is signed with the company's qualified seal certificate (QSealC), sent in the <code>TPP-Signature-Certificate</code> header with a <code>Signature</code> and a <code>Digest</code> of the body. A UK Open Banking or OBP request is identified by the company's website certificate (QWAC) from mutual TLS, which the bank's proxy passes on in <code>PSD2-CERT</code>.</span></li>
+      <li class="reveal"><b>The certificate is checked</b><span>The signing certificate must be in date, issued by an authority in the bank's trust store, and not on that authority's revocation list. The proxy checks the mutual TLS certificate in the same way.</span></li>
+      <li class="reveal"><b>The company is found in the service</b><span>The bank's OBP-API asks the Regulated Entities service for its records. The certificate's serial number and issuer must match exactly one record. A certificate that matches none, or more than one, is refused with a 401.</span></li>
+      <li class="reveal"><b>The company gets an application record</b><span>The first time a company signs a Berlin Group request, the bank's OBP-API creates a Consumer for it, named after the company and holding its certificate. No one has to register it by hand.</span></li>
+      <li class="reveal"><b>The licence is checked</b><span>Reading accounts needs <code>PSP_AI</code>, making payments <code>PSP_PI</code>, and confirming funds <code>PSP_IC</code>. A request the company is not licensed for is refused with a 403.</span></li>
+    </ol>
+  </section>
+
+
+  <section id="deploy">
+    <div class="sechead"><h2>How a bank's OBP-API reaches the records</h2></div>
+    <div class="table-wrap reveal">
+      <table class="endpoints">
+        <thead><tr><th>Set-up</th><th>How the bank's OBP-API gets the register</th></tr></thead>
+        <tbody>
+          <tr><td>Bank's own register</td><td><code>bank OBP-API → its own database</code></td></tr>
+          <tr><td>Straight from the regulator</td><td><code>bank OBP-API → connector → national authority</code></td></tr>
+          <tr><td>Through the Regulated Entities service</td><td><code>bank OBP-API → connector → Regulated Entities service (OBP-API) → connector → national authority</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <section id="endpoints">
+    <div class="sechead"><h2>Endpoints</h2></div>
+    <p class="reveal">All are in OBP-API v5.1.0, under <code>/obp/v5.1.0</code>. Each is described, with its example bodies and errors, in API Explorer.</p>
+    <div class="table-wrap reveal" style="margin-top:16px">
+      <table class="endpoints">
+        <thead><tr><th>Call</th><th>What it does</th><th>Role needed</th></tr></thead>
+        <tbody>
+          <tr><td><span class="verb">GET</span> <code>/<wbr>regulated-entities</code></td><td>Lists the register</td><td>None, and no login</td></tr>
+          <tr><td><span class="verb">GET</span> <code>/<wbr>regulated-entities/<wbr>REGULATED_<wbr>ENTITY_<wbr>ID</code></td><td>Gets one regulated entity</td><td>None, and no login</td></tr>
+          <tr><td><span class="verb">POST</span> <code>/<wbr>regulated-entities</code></td><td>Adds a regulated entity</td><td class="role">CanCreateRegulatedEntity</td></tr>
+          <tr><td><span class="verb">DELETE</span> <code>/<wbr>regulated-entities/<wbr>REGULATED_<wbr>ENTITY_<wbr>ID</code></td><td>Removes a regulated entity</td><td class="role">CanDeleteRegulatedEntity</td></tr>
+          <tr><td><span class="verb">POST</span> <code>/<wbr>regulated-entities/<wbr>REGULATED_<wbr>ENTITY_<wbr>ID/<wbr>attributes</code></td><td>Adds an attribute, such as its certificate serial number</td><td class="role">CanCreateRegulatedEntityAttribute</td></tr>
+          <tr><td><span class="verb">GET</span> <code>/<wbr>regulated-entities/<wbr>REGULATED_<wbr>ENTITY_<wbr>ID/<wbr>attributes</code></td><td>Lists its attributes</td><td class="role">CanGetRegulatedEntityAttributes</td></tr>
+          <tr><td><span class="verb">GET</span> <code>/<wbr>regulated-entities/<wbr>REGULATED_<wbr>ENTITY_<wbr>ID/<wbr>attributes/<wbr>REGULATED_<wbr>ENTITY_<wbr>ATTRIBUTE_<wbr>ID</code></td><td>Gets one attribute</td><td class="role">CanGetRegulatedEntityAttribute</td></tr>
+          <tr><td><span class="verb">PUT</span> <code>/<wbr>regulated-entities/<wbr>REGULATED_<wbr>ENTITY_<wbr>ID/<wbr>attributes/<wbr>REGULATED_<wbr>ENTITY_<wbr>ATTRIBUTE_<wbr>ID</code></td><td>Changes an attribute</td><td class="role">CanUpdateRegulatedEntityAttribute</td></tr>
+          <tr><td><span class="verb">DELETE</span> <code>/<wbr>regulated-entities/<wbr>REGULATED_<wbr>ENTITY_<wbr>ID/<wbr>attributes/<wbr>REGULATED_<wbr>ENTITY_<wbr>ATTRIBUTE_<wbr>ID</code></td><td>Removes an attribute</td><td class="role">CanDeleteRegulatedEntityAttribute</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="reveal" style="margin-top:16px">Through a connector, the register is read with the messages <code>obp.getRegulatedEntities</code> and <code>obp.getRegulatedEntityByEntityId</code>. They are documented for RabbitMQ, stored procedures and gRPC in the message docs.</p>
+  </section>
+
+
+  <section id="example">
+    <div class="sechead"><h2>An example record</h2></div>
+    <div class="terminal still reveal" aria-label="An example regulated entity">
+      <div class="bar"><i></i><i></i><i></i><span>GET /obp/v5.1.0/regulated-entities/REGULATED_ENTITY_ID</span></div>
+      <pre>{
+  <span class="key">"entity_id"</span>: <span class="str">"0af807d7-3c39-43ef-9712-82bcfde1b9ca"</span>,
+  <span class="key">"certificate_authority_ca_owner_id"</span>: <span class="str">"CY_CBC"</span>,
+  <span class="key">"entity_certificate_public_key"</span>: <span class="str">"MIICsjCCAZqgAwIBAgIGAYwQ62R0MA0GCSqGSIb3DQEB…"</span>,
+  <span class="key">"entity_name"</span>: <span class="str">"EXAMPLE COMPANY LTD"</span>,
+  <span class="key">"entity_code"</span>: <span class="str">"PSD_PICY_CBC!12345"</span>,
+  <span class="key">"entity_type"</span>: <span class="str">"PSD_PI"</span>,
+  <span class="key">"entity_address"</span>: <span class="str">"EXAMPLE COMPANY LTD, 5 SOME STREET"</span>,
+  <span class="key">"entity_town_city"</span>: <span class="str">"SOME CITY"</span>,
+  <span class="key">"entity_post_code"</span>: <span class="str">"1060"</span>,
+  <span class="key">"entity_country"</span>: <span class="str">"CY"</span>,
+  <span class="key">"entity_web_site"</span>: <span class="str">"www.example.com"</span>,
+  <span class="key">"services"</span>: [<span class="str">"PSP_AI"</span>, <span class="str">"PSP_PI"</span>],
+  <span class="key">"attributes"</span>: [
+    { <span class="key">"attribute_type"</span>: <span class="str">"STRING"</span>, <span class="key">"name"</span>: <span class="str">"CERTIFICATE_SERIAL_NUMBER"</span>, <span class="key">"value"</span>: <span class="str">"1082"</span> },
+    { <span class="key">"attribute_type"</span>: <span class="str">"STRING"</span>, <span class="key">"name"</span>: <span class="str">"CERTIFICATE_CA_NAME"</span>, <span class="key">"value"</span>: <span class="str">"BANK CA (test)"</span> }
+  ]
+}</pre>
+    </div>
+  </section>
+
+
+  <section id="revocation">
+    <div class="sechead"><h2>Cancelled certificates</h2></div>
+    <ul class="points">
+      <li class="reveal"><b>Revocation lists</b>The bank's OBP-API reads each authority's revocation list from the address in the certificate, and refuses a revoked certificate</li>
+      <li class="reveal d1"><b>Only trusted addresses</b>It fetches that address only after the certificate is known to come from an authority the bank trusts</li>
+      <li class="reveal d2"><b>A short outage blocks no one</b>Each list is kept until its own next update date, so a short outage at an authority does not block its providers</li>
+      <li class="reveal d3"><b>mTLS at the proxy</b>Where a proxy ends mutual TLS, it checks the client certificate's revocation and passes the certificate on</li>
+    </ul>
+  </section>
+
+
+  <section id="operators">
+    <div class="sechead"><h2>Settings</h2></div>
+    <div class="table-wrap reveal">
+      <table class="endpoints">
+        <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>requirePsd2Certificates</code></td><td><code>ONLINE</code> checks every call against the register. <code>CERTIFICATE</code> reads the roles from the certificate itself instead. <code>NONE</code>, the default, checks nothing, so a sandbox works without certificates.</td></tr>
+          <tr><td><code>truststore.<wbr>path.<wbr>tpp_<wbr>signature</code></td><td>The trust store of the authorities whose certificates the bank accepts, with the intermediate certificates as well as the roots. <code>truststore.<wbr>password.<wbr>tpp_<wbr>signature</code> and <code>truststore.<wbr>alias.<wbr>tpp_<wbr>signature</code> go with it.</td></tr>
+          <tr><td><code>use_<wbr>tpp_<wbr>signature_<wbr>revocation_<wbr>list</code></td><td>Checks signing certificates against their authority's revocation list. On by default.</td></tr>
+          <tr><td><code>tpp_<wbr>signature_<wbr>crl.<wbr>refresh_<wbr>interval_<wbr>in_<wbr>seconds</code></td><td>How often a newer revocation list is asked for. 300 by default.</td></tr>
+          <tr><td><code>tpp_<wbr>signature_<wbr>crl.<wbr>timeout_<wbr>in_<wbr>milliseconds</code></td><td>How long to wait for an authority. 5000 by default.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="more reveal">The <a href="https://apiexplorer-ii-sandbox.openbankproject.com/glossary#Regulated-Entities">Regulated Entities</a> and <a href="https://apiexplorer-ii-sandbox.openbankproject.com/glossary#Certificate-Revocation">Certificate Revocation</a> glossary entries give every setting and message.</p>
+  </section>
+
+
+  <section id="talk" class="reveal">
+    <div class="sechead"><h2>Talk to us</h2></div>
+    <div class="contact">
+      <p>Planning an open banking platform, a banking-as-a-service offer or a regulatory sandbox? Tell us what you want to build, and we will show you OBP-API working with your own banks, products and standards.</p>
+      <p class="mailto"><a href="https://www.tesobe.com/#contact">Contact TESOBE</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <a class="maker" href="https://www.tesobe.com">
+      <img alt="TESOBE" src="img/tesobe-logo.png" width="400" height="114">
+    </a>
+    <p class="stats">
+      <span><a href="https://www.tesobe.com">TESOBE GmbH</a> · Innovating in Berlin since 2004</span>
+      <span><a href="https://www.openbankproject.com">Open Bank Project</a> since 2010</span>
+      <span><a href="https://github.com/OpenBankProject/OBP-API">OBP-API on GitHub</a> · AGPL, with commercial licences</span>
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>

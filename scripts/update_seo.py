@@ -30,6 +30,8 @@ SHARE_IMAGE_ALT = 'OBP-API: the open source API platform for banks'
 
 # Each page: its file, its title, the heading it is listed under in llms.txt, and for a product page the software it
 # describes (with its repository when the code is public). The order is the order of the sitemap and llms.txt.
+# 'noindex': True asks search engines not to list the page, and leaves it out of the sitemap and llms.txt; links to it
+# from other pages still work.
 PAGES = [
     {'file': 'index.html', 'title': 'OBP-API: the open source API platform for banks | Open Bank Project', 'group': 'The platform',
      'app': {'name': 'OBP-API', 'repo': 'https://github.com/OpenBankProject/OBP-API', 'category': 'FinanceApplication'}},
@@ -37,6 +39,7 @@ PAGES = [
     {'file': 'ai.html', 'title': 'Agent-ready infrastructure: AI agents and AI models on OBP-API | Open Bank Project', 'group': 'The platform'},
     {'file': 'security.html', 'title': 'OBP-API security: authentication, Roles, views and consents | Open Bank Project', 'group': 'The platform'},
     {'file': 'standards.html', 'title': 'Open banking standards in OBP-API: UK Open Banking, Berlin Group and OBP | Open Bank Project', 'group': 'The platform'},
+    {'file': 'regulated-entities.html', 'title': 'The Regulated Entities service: which payment providers may call | Open Bank Project', 'group': 'The platform', 'noindex': True},
     {'file': 'architecture.html', 'title': 'OBP-API architecture and connectors | Open Bank Project', 'group': 'The platform'},
     {'file': 'apps.html', 'title': 'OBP-API apps: Portal, API Explorer, API Manager, Opey and more | Open Bank Project', 'group': 'The platform'},
     {'file': 'deploy.html', 'title': 'Deploy OBP-API on your own infrastructure | Open Bank Project', 'group': 'The platform'},
@@ -147,8 +150,10 @@ def seo_block(page, description):
     image = SITE + SHARE_IMAGE
     title = html.escape(page['title'], quote=True)
     text = html.escape(description, quote=True)
+    robots = ['<meta name="robots" content="noindex">'] if page.get('noindex') else []
     return '\n'.join([
         '<!-- seo: written by scripts/update_seo.py; change the page list there, not here -->',
+        *robots,
         f'<link rel="canonical" href="{url}">',
         '<meta property="og:type" content="website">',
         f'<meta property="og:site_name" content="{html.escape(SITE_NAME, quote=True)}">',
@@ -199,9 +204,14 @@ def last_changed(file_name, today):
     return found or today
 
 
+def listed_pages():
+    """The pages search engines and AI tools are told about: every page not marked noindex."""
+    return [page for page in PAGES if not page.get('noindex')]
+
+
 def write_sitemap(today):
     rows = '\n'.join(
-        f'  <url><loc>{page_url(page["file"])}</loc><lastmod>{last_changed(page["file"], today)}</lastmod></url>' for page in PAGES
+        f'  <url><loc>{page_url(page["file"])}</loc><lastmod>{last_changed(page["file"], today)}</lastmod></url>' for page in listed_pages()
     )
     (DOCS / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -218,12 +228,12 @@ def write_llms(descriptions):
     if LLMS_DETAILS:
         lines += [LLMS_DETAILS, '']
     groups = []
-    for page in PAGES:
+    for page in listed_pages():
         if page['group'] not in groups:
             groups.append(page['group'])
     for group in groups:
         lines += [f'## {group}', '']
-        for page in PAGES:
+        for page in listed_pages():
             if page['group'] == group:
                 name = page['title'].split(' | ')[0]
                 lines.append(f'- [{name}]({page_url(page["file"])}): {descriptions[page["file"]]}')

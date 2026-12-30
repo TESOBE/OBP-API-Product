@@ -33,7 +33,7 @@ Each page's own `<meta name="description">` is the description used everywhere. 
 python3 scripts/update_seo.py
 ```
 
-It stops with a message if a page in `docs/` is missing from its list. The GitHub Action in `.github/workflows/update-seo.yml` runs it whenever a page or the script changes on `main`, and commits the result, so running it by hand is only needed to see the result before pushing. The sitemap dates each page by its last commit. The image shown when a link is shared is `docs/img/social.jpg` (1200 by 630).
+It stops with a message if a page in `docs/` is missing from its list. To keep a page out of search engines, mark it `'noindex': True` in `PAGES`: the script then adds a robots noindex tag to its head and leaves it out of the sitemap and `llms.txt`. `regulated-entities.html` is marked this way for now. The GitHub Action in `.github/workflows/update-seo.yml` runs it whenever a page or the script changes on `main`, and commits the result, so running it by hand is only needed to see the result before pushing. The sitemap dates each page by its last commit. The image shown when a link is shared is `docs/img/social.jpg` (1200 by 630).
 
 ## Animation
 
